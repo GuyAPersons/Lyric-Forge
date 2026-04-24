@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Lyric Forge
 
-## Getting Started
+A "help me write my song" web app. Paste a verse and:
 
-First, run the development server:
+- **Improve** — sharpen imagery, tighten rhymes, keep meaning + length
+- **Shorten** — cut to the strongest lines
+- **Lengthen** — extend the verse with bars that deepen the idea
+- **Rewrite in Style** — same core idea, new stylistic shape
+
+Style sources:
+
+- **Your writing samples** — paste up to 3 pieces of your own writing and the
+  model will infer your voice (stored only in your browser's localStorage).
+- **Preset styles** — curated era / region / technique descriptors (Golden-Age
+  East Coast, West Coast G-Funk, Southern Trap, UK Grime, Drill, Conscious
+  Hip-Hop, Indie Folk, Country Storyteller, Rock Anthem, Modern Pop, Smooth
+  R&B, Punk, and more). No artist names — just style families.
+- **Blend** — mix your voice with a preset via a 0–100 slider.
+
+## Stack
+
+- Next.js 16 (App Router) + TypeScript
+- Tailwind CSS v4
+- Anthropic Claude via `@anthropic-ai/sdk`
+- `zod` for request/response validation
+
+## Run locally
 
 ```bash
+npm install
+cp .env.example .env.local
+# put your key in .env.local, OR paste it into the app via the "Set API key"
+# button (stored in localStorage only).
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploy
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Deploy on Vercel. Set `ANTHROPIC_API_KEY` as an environment variable, or let
+each user paste their own key into the app via Settings.
 
-## Learn More
+## Notes on style
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Lyric Forge deliberately avoids naming specific artists. Styles are described
+by era, region, cadence, and technique. This keeps the app on the safe side of
+copyright and trademark while still letting you dial in a very specific vibe.
